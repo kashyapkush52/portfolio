@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaExternalLinkAlt } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
 
 const projectsData = [
   {
@@ -8,7 +8,8 @@ const projectsData = [
     subtitle: 'Skill Exchange Platform',
     description: 'A full-stack platform where users can exchange skills through intelligent matchmaking. Features user authentication, skill matching engine, real-time discovery, and profile management.',
     tech: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Tailwind CSS'],
-    live: '#',
+    live: 'https://skillswap-hxun.vercel.app/',
+    github: 'https://github.com/kashyapkush52/skillswap',
     url: 'skill-swap.app',
     color: 'from-[#1e1432] to-[#0f0a1f]',
     image: '/skill-swap.png',
@@ -19,6 +20,7 @@ const projectsData = [
     description: 'A responsive booking platform for buses and cabs with dynamic search, seat selection, real-time booking confirmation, and a comprehensive booking dashboard.',
     tech: ['HTML', 'Tailwind CSS', 'JavaScript', 'PHP', 'MySQL'],
     live: '#',
+    github: 'https://github.com/kashyapkush52/Quick-india',
     url: 'quick-india.app',
     color: 'from-[#0a1e26] to-[#050f14]',
     image: '/quick-india.png',
@@ -29,6 +31,7 @@ const projectsData = [
     description: 'An intelligent attendance system using face recognition to automate student attendance tracking. Built with JavaScript, it detects and identifies faces in real-time for seamless, contactless attendance management.',
     tech: ['JavaScript', 'Face Recognition', 'Automation'],
     live: '#',
+    github: 'https://github.com/kashyapkush52/Automated-Student-Attendance',
     url: 'automated-student-attendance.app',
     color: 'from-[#1a1122] to-[#0a0715]',
     image: '/attendance-system.png',
@@ -39,6 +42,7 @@ const projectsData = [
     description: 'A social media algorithm showcase implementing advanced DSA logic including BFS, Jaccard Similarity, and Mutual Friends algorithms to generate smart friend recommendations.',
     tech: ['React.js', 'Tailwind CSS', 'JavaScript', 'DSA'],
     live: '#',
+    github: 'https://github.com/kashyapkush52/ConnectHub',
     url: 'connect-hub.app',
     color: 'from-[#0b1c2b] to-[#061118]',
     image: '/connect-hub.png',
@@ -106,9 +110,18 @@ const Projects = () => {
                   <h3 className="text-[28px] font-bold text-gray-100 tracking-tight">
                     {project.title}
                   </h3>
-                  <a href={project.live} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-white transition-colors mt-2">
-                    <FaExternalLinkAlt size={18} />
-                  </a>
+                    <div className="flex gap-4 items-center">
+                      {project.github && (
+                        <a href={project.github} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-white transition-colors" title="GitHub Repository">
+                          <FaGithub size={20} />
+                        </a>
+                      )}
+                      {project.live && project.live !== '#' && (
+                        <a href={project.live} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-white transition-colors" title="Live Demo">
+                          <FaExternalLinkAlt size={18} />
+                        </a>
+                      )}
+                    </div>
                 </div>
                 
                 <p className="font-mono text-[13px] text-[#a855f7] mb-6 font-semibold tracking-wider uppercase">
@@ -119,12 +132,38 @@ const Projects = () => {
                   <p>{project.description}</p>
                 </div>
                 
-                <div className="flex flex-wrap gap-2.5 mt-auto">
-                  {project.tech.map((tech, i) => (
-                    <span key={i} className="px-3.5 py-1.5 bg-[#111] border border-gray-800 rounded font-mono text-[11px] text-gray-400 tracking-wide">
-                      {tech}
-                    </span>
-                  ))}
+                <div className="mt-auto pt-8 flex items-center justify-between">
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((tech, i) => (
+                      <span key={i} className="px-3 py-1 bg-[#111] border border-gray-800 rounded font-mono text-[10px] text-gray-400 tracking-wide">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                    <div className="flex items-center gap-6">
+                      {project.github && (
+                        <a 
+                          href={project.github} 
+                          target="_blank" 
+                          rel="noreferrer" 
+                          className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors font-semibold text-sm group/github"
+                        >
+                          GitHub
+                          <FaGithub size={16} className="group-hover/github:scale-110 transition-transform" />
+                        </a>
+                      )}
+                      {project.live && project.live !== '#' && (
+                        <a 
+                          href={project.live} 
+                          target="_blank" 
+                          rel="noreferrer" 
+                          className="flex items-center gap-2 text-[#a855f7] hover:text-[#c084fc] transition-colors font-semibold text-sm group/link"
+                        >
+                          View Project
+                          <FaExternalLinkAlt size={14} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+                        </a>
+                      )}
+                    </div>
                 </div>
               </div>
             </motion.div>
